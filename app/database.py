@@ -27,8 +27,19 @@ DATABASE_URL = normalize_database_url(
         "postgresql+psycopg2://app:changeme@localhost:5432/ivan_bashkin",
     )
 )
-connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
-engine = create_engine(DATABASE_URL, echo=False, connect_args=connect_args)
+POOL_SIZE = int(os.getenv("POOL_SIZE", "5"))
+MAX_OVERFLOW = int(os.getenv("MAX_OVERFLOW", "10"))
+
+# Only apply pool settings for PostgreSQL
+is_postgresql = DATABASE_URL.startswith("postgresql")
+engine_kwargs = {"echo": False}
+if is_postgresql:
+    engine_kwargs["pool_size"] = POOL_SIZE
+    engine_kwargs["max_overflow"] = MAX_OVERFLOW
+elif DATABASE_URL.startswith("sqlite"):
+    engine_kwargs["connect_args"] = {"check_same_thread": False}
+
+engine = create_engine(DATABASE_URL, **engine_kwargs)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
 
 request_sql_metrics: ContextVar[dict[str, float | int | list[float]] | None] = (

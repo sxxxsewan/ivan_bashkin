@@ -85,22 +85,11 @@ export const options = {
 };
 
 export function setup() {
-  const response = http.post(
-    `${baseUrl}/api/v1/auth/login`,
-    { username: __ENV.USERNAME || 'admin', password: __ENV.PASSWORD || 'admin123' },
-    {
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      responseCallback: http.expectedStatuses(200),
-      tags: { name: 'POST /api/v1/auth/login', operation: 'login' },
-    },
-  );
-  check(response, {
-    'login succeeded': (res) => res.status === 200 && Boolean(res.json('access_token')),
-  });
-  if (response.status !== 200) {
-    throw new Error(`Load-test setup login failed with HTTP ${response.status}`);
+  const token = __ENV.TOKEN;
+  if (!token) {
+    throw new Error('TOKEN environment variable is required for load test');
   }
-  return { token: response.json('access_token') };
+  return { token };
 }
 
 function requestParams(token, operation) {
@@ -144,13 +133,49 @@ function captureTiming(response, operation) {
   return response;
 }
 
+const operationWeights = [
+  { op: 'list', weight: 35 },
+  { op: 'detail', weight: 25 },
+  { op: 'issue', weight: 20 },
+  { op: 'return', weight: 15 },
+  { op: 'summary', weight: 5 },
+];
+const cycleLength = operationWeights.reduce((sum, item) => sum + item.weight, 0);
+
+function createOperationCycle() {
+  const issued = Object.fromEntries(operationWeights.map(({ op }) => [op, 0]));
+  const cycle = [];
+  for (let i = 0; i < cycleLength; i += 1) {
+    let selected = operationWeights[0];
+    let highestScore = Number.NEGATIVE_INFINITY;
+    for (const item of operationWeights) {
+      const score = (item.weight * (i + 1)) / cycleLength - (issued[item.op] + 1);
+      if (score > highestScore) {
+        highestScore = score;
+        selected = item;
+      }
+    }
+    cycle.push(selected.op);
+    issued[selected.op] += 1;
+  }
+  return cycle;
+}
+
+const operationCycle = createOperationCycle();
+
 function chooseOperation(index) {
-  const slot = index % 100;
-  if (slot < 35) return 'list';
-  if (slot < 60) return 'detail';
-  if (slot < 80) return 'issue';
-  if (slot < 95) return 'return';
-  return 'summary';
+  return operationCycle[index % cycleLength];
+}
+
+function poolIndex(operation, index) {
+  const block = Math.floor(index / cycleLength);
+  const position = index % cycleLength;
+  let occurrencesBeforePosition = 0;
+  for (let i = 0; i < position; i += 1) {
+    if (operationCycle[i] === operation) occurrencesBeforePosition += 1;
+  }
+  const weight = operationWeights.find((item) => item.op === operation).weight;
+  return block * weight + occurrencesBeforePosition;
 }
 
 function runMixed(token, index) {
@@ -171,7 +196,7 @@ function runMixed(token, index) {
     ), 'GET /api/v1/loans/{id}');
   }
   if (operation === 'issue') {
-    const pairIndex = Math.floor(index / 100) * 20 + (index % 100) - 60;
+    const pairIndex = poolIndex('issue', index);
     const pair = issuePairs[pairIndex];
     if (!pair) {
       throw new Error(`Issue ID pool exhausted at global iteration ${index}`);
@@ -189,7 +214,7 @@ function runMixed(token, index) {
     ), 'POST /api/v1/loans');
   }
   if (operation === 'return') {
-    const loanIndex = Math.floor(index / 100) * 15 + (index % 100) - 80;
+    const loanIndex = poolIndex('return', index);
     const loanId = returnLoanIds[loanIndex];
     if (loanId === undefined) {
       throw new Error(`Return ID pool exhausted at global iteration ${index}`);

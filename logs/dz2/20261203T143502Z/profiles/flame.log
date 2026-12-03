@@ -1,0 +1,3 @@
+py-spy> Sampling process 100 times a second for 15 seconds. Press Control-C to exit.
+
+py-spy> Wrote flamegraph data to 'logs/dz2/20261203T143502Z/profiles/summary_flame.svg'. Samples: 261 Errors: 1097

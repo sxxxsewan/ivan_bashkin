@@ -72,3 +72,29 @@ Compose создает PostgreSQL 16 с локальными параметра�
 
 ## Разложение времени
 API добавляет в ответы заголовки `Server-Timing` (`db` — сумма времени SQL-запросов, `app` — оставшееся время обработки) и `X-DB-Query-Count`; `benchmark.py` сохраняет медианные значения времени ответа, БД, приложения и количества запросов для операций `GET /api/v1/loans` и `POST /api/v1/loans` (а также остальных операций контракта) в консоль и CSV.
+Нагрузочный сценарий k6 для смешанного и тяжёлого профилей находится в [`load/library.js`](./load/library.js); порядок испытаний и сохранения результатов описан в ноутбуке [`notebooks/dz2_run.ipynb`](./notebooks/dz2_run.ipynb).
+
+### Нагрузочное тестирование (k6)
+
+Сценарий и веса смешанного профиля фиксированы: список 35%, карточка 25%, выдача 20%, возврат 15%, сводка 5%. Распределение операций реализовано через детерминированный взвешенный цикл в `chooseOperation()` (load/library.js).
+
+Запуск k6 требует токен авторизации. Получите его через curl и передайте через переменную окружения:
+```bash
+TOKEN=$(curl -s -X POST http://localhost:8000/api/v1/auth/login \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "username=admin&password=admin123" | jq -r .access_token)
+```
+Запуск смешанного профиля:
+```bash
+cd ivan_bashkin
+k6 run -e TOKEN="$TOKEN" -e SCENARIO=mixed -e RATE=10 -e DURATION=30s -e BASE_URL=http://localhost:8000 load/library.js
+```
+Запуск тяжелого профиля (только GET /api/v1/summary):
+```bash
+k6 run -e TOKEN="$TOKEN" -e SCENARIO=heavy -e RATE=10 -e DURATION=30s -e BASE_URL=http://localhost:8000 load/library.js
+```
+Для PostgreSQL размер пула задаётся через `POOL_SIZE` (по умолчанию `5`) и `MAX_OVERFLOW` (по умолчанию `10`). Эти параметры не передаются в SQLAlchemy для SQLite.
+Полный прогон с лестницей нагрузки и профилированием описан в ноутбуке [`notebooks/dz2_run.ipynb`](./notebooks/dz2_run.ipynb). Запуск из корня:
+```bash
+cd notebooks && jupyter nbconvert --to notebook --execute --inplace dz2_run.ipynb
+```

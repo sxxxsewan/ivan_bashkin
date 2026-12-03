@@ -1,0 +1,255 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load/library.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 256 max VUs, 1m0s max duration (incl. graceful stop):
+              * heavy: 64.00 iterations/s for 30s (maxVUs: 64-256, gracefulStop: 30s)
+
+
+running (0m01.0s), 024/064 VUs, 38 complete and 0 interrupted iterations
+heavy   [   3% ] 024/064 VUs  01.0s/30s  64.00 iters/s
+
+running (0m02.0s), 037/064 VUs, 89 complete and 0 interrupted iterations
+heavy   [   7% ] 037/064 VUs  02.0s/30s  64.00 iters/s
+
+running (0m03.0s), 042/064 VUs, 148 complete and 0 interrupted iterations
+heavy   [  10% ] 042/064 VUs  03.0s/30s  64.00 iters/s
+
+running (0m04.0s), 054/064 VUs, 200 complete and 0 interrupted iterations
+heavy   [  13% ] 054/064 VUs  04.0s/30s  64.00 iters/s
+
+running (0m05.0s), 051/064 VUs, 267 complete and 0 interrupted iterations
+heavy   [  17% ] 051/064 VUs  05.0s/30s  64.00 iters/s
+
+running (0m06.0s), 066/066 VUs, 313 complete and 0 interrupted iterations
+heavy   [  20% ] 066/066 VUs  06.0s/30s  64.00 iters/s
+
+running (0m07.0s), 062/071 VUs, 377 complete and 0 interrupted iterations
+heavy   [  23% ] 062/071 VUs  07.0s/30s  64.00 iters/s
+
+running (0m08.0s), 069/072 VUs, 433 complete and 0 interrupted iterations
+heavy   [  27% ] 069/072 VUs  08.0s/30s  64.00 iters/s
+
+running (0m09.0s), 065/078 VUs, 494 complete and 0 interrupted iterations
+heavy   [  30% ] 065/078 VUs  09.0s/30s  64.00 iters/s
+
+running (0m10.0s), 078/079 VUs, 543 complete and 0 interrupted iterations
+heavy   [  33% ] 078/079 VUs  10.0s/30s  64.00 iters/s
+
+running (0m11.0s), 079/080 VUs, 606 complete and 0 interrupted iterations
+heavy   [  37% ] 079/080 VUs  11.0s/30s  64.00 iters/s
+
+running (0m12.0s), 083/085 VUs, 661 complete and 0 interrupted iterations
+heavy   [  40% ] 083/085 VUs  12.0s/30s  64.00 iters/s
+
+running (0m13.0s), 087/088 VUs, 717 complete and 0 interrupted iterations
+heavy   [  43% ] 087/088 VUs  13.0s/30s  64.00 iters/s
+
+running (0m14.0s), 088/092 VUs, 776 complete and 0 interrupted iterations
+heavy   [  47% ] 088/092 VUs  14.0s/30s  64.00 iters/s
+
+running (0m15.0s), 094/094 VUs, 832 complete and 0 interrupted iterations
+heavy   [  50% ] 094/094 VUs  15.0s/30s  64.00 iters/s
+
+running (0m16.0s), 089/102 VUs, 893 complete and 0 interrupted iterations
+heavy   [  53% ] 089/102 VUs  16.0s/30s  64.00 iters/s
+
+running (0m17.0s), 126/127 VUs, 895 complete and 0 interrupted iterations
+heavy   [  57% ] 126/127 VUs  17.0s/30s  64.00 iters/s
+
+running (0m18.0s), 158/159 VUs, 895 complete and 0 interrupted iterations
+heavy   [  60% ] 158/159 VUs  18.0s/30s  64.00 iters/s
+
+running (0m19.0s), 190/191 VUs, 895 complete and 0 interrupted iterations
+heavy   [  63% ] 190/191 VUs  19.0s/30s  64.00 iters/s
+
+running (0m20.0s), 222/223 VUs, 895 complete and 0 interrupted iterations
+heavy   [  67% ] 222/223 VUs  20.0s/30s  64.00 iters/s
+
+running (0m21.0s), 254/255 VUs, 895 complete and 0 interrupted iterations
+heavy   [  70% ] 254/255 VUs  21.0s/30s  64.00 iters/s
+time="2026-12-03T17:51:03+03:00" level=warning msg="Insufficient VUs, reached 256 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=heavy
+
+running (0m22.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy   [  73% ] 256/256 VUs  22.0s/30s  64.00 iters/s
+
+running (0m23.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy   [  77% ] 256/256 VUs  23.0s/30s  64.00 iters/s
+
+running (0m24.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy   [  80% ] 256/256 VUs  24.0s/30s  64.00 iters/s
+
+running (0m25.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy   [  83% ] 256/256 VUs  25.0s/30s  64.00 iters/s
+
+running (0m26.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy   [  87% ] 256/256 VUs  26.0s/30s  64.00 iters/s
+
+running (0m27.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy   [  90% ] 256/256 VUs  27.0s/30s  64.00 iters/s
+
+running (0m28.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy   [  93% ] 256/256 VUs  28.0s/30s  64.00 iters/s
+
+running (0m29.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy   [  97% ] 256/256 VUs  29.0s/30s  64.00 iters/s
+
+running (0m30.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy   [ 100% ] 256/256 VUs  30.0s/30s  64.00 iters/s
+
+running (0m31.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m32.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m33.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m34.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m35.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m36.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m37.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m38.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m39.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m40.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m41.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m42.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m43.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m44.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m45.0s), 256/256 VUs, 895 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+time="2026-12-03T17:51:27+03:00" level=error msg="Error: API timing headers are missing or invalid\n\tat captureTiming (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:111:11(41))\n\tat default (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:237:18(27))\n" executor=constant-arrival-rate scenario=heavy source=stacktrace
+time="2026-12-03T17:51:27+03:00" level=error msg="Error: API timing headers are missing or invalid\n\tat captureTiming (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:111:11(41))\n\tat default (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:237:18(27))\n" executor=constant-arrival-rate scenario=heavy source=stacktrace
+time="2026-12-03T17:51:27+03:00" level=error msg="Error: API timing headers are missing or invalid\n\tat captureTiming (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:111:11(41))\n\tat default (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:237:18(27))\n" executor=constant-arrival-rate scenario=heavy source=stacktrace
+time="2026-12-03T17:51:28+03:00" level=error msg="Error: API timing headers are missing or invalid\n\tat captureTiming (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:111:11(41))\n\tat default (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:237:18(27))\n" executor=constant-arrival-rate scenario=heavy source=stacktrace
+time="2026-12-03T17:51:28+03:00" level=error msg="Error: API timing headers are missing or invalid\n\tat captureTiming (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:111:11(41))\n\tat default (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:237:18(27))\n" executor=constant-arrival-rate scenario=heavy source=stacktrace
+
+running (0m46.0s), 220/256 VUs, 931 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+time="2026-12-03T17:51:28+03:00" level=error msg="Error: API timing headers are missing or invalid\n\tat captureTiming (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:111:11(41))\n\tat default (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:237:18(27))\n" executor=constant-arrival-rate scenario=heavy source=stacktrace
+time="2026-12-03T17:51:28+03:00" level=error msg="Error: API timing headers are missing or invalid\n\tat captureTiming (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:111:11(41))\n\tat default (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:237:18(27))\n" executor=constant-arrival-rate scenario=heavy source=stacktrace
+time="2026-12-03T17:51:28+03:00" level=error msg="Error: API timing headers are missing or invalid\n\tat captureTiming (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:111:11(41))\n\tat default (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:237:18(27))\n" executor=constant-arrival-rate scenario=heavy source=stacktrace
+time="2026-12-03T17:51:28+03:00" level=error msg="Error: API timing headers are missing or invalid\n\tat captureTiming (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:111:11(41))\n\tat default (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:237:18(27))\n" executor=constant-arrival-rate scenario=heavy source=stacktrace
+time="2026-12-03T17:51:29+03:00" level=error msg="Error: API timing headers are missing or invalid\n\tat captureTiming (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:111:11(41))\n\tat default (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:237:18(27))\n" executor=constant-arrival-rate scenario=heavy source=stacktrace
+
+running (0m47.0s), 215/256 VUs, 936 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+time="2026-12-03T17:51:29+03:00" level=error msg="Error: API timing headers are missing or invalid\n\tat captureTiming (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:111:11(41))\n\tat default (file:///home/ewvn/MISIS/OKSP/kr1/ivan_bashkin/load/library.js:237:18(27))\n" executor=constant-arrival-rate scenario=heavy source=stacktrace
+
+running (0m48.0s), 214/256 VUs, 937 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m49.0s), 214/256 VUs, 937 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m50.0s), 214/256 VUs, 937 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m51.0s), 214/256 VUs, 937 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m52.0s), 214/256 VUs, 937 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m53.0s), 214/256 VUs, 937 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m54.0s), 214/256 VUs, 937 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m55.0s), 214/256 VUs, 937 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m56.0s), 214/256 VUs, 937 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m57.0s), 214/256 VUs, 937 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m58.0s), 214/256 VUs, 937 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (0m59.0s), 214/256 VUs, 937 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+running (1m00.0s), 214/256 VUs, 937 complete and 0 interrupted iterations
+heavy ↓ [ 100% ] 256/256 VUs  30s  64.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✗ 'p(95)<500' p(95)=2.16s
+
+    http_req_failed
+    ✗ 'rate<0.01' rate=1.17%
+
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    app_time_ms....................: avg=1.7s      min=7.78ms   med=765.86ms  max=30.87s   p(90)=1.35s     p(95)=1.58s    
+    db_query_count.................: 3704   61.725327/s
+    db_time_ms.....................: avg=316.39ms  min=91.95ms  med=275.28ms  max=736.22ms p(90)=525.77ms  p(95)=583.25ms 
+    db_time_share_pct..............: avg=38.554145 min=0.302411 med=28.149347 max=97.7833  p(90)=86.259098 p(95)=92.216633
+    op_summary_app_ms..............: avg=1.7s      min=7.78ms   med=765.86ms  max=30.87s   p(90)=1.35s     p(95)=1.58s    
+    op_summary_db_ms...............: avg=316.39ms  min=91.95ms  med=275.28ms  max=736.22ms p(90)=525.77ms  p(95)=583.25ms 
+    op_summary_db_queries..........: 3704   61.725327/s
+    op_summary_db_share_pct........: avg=38.554145 min=0.302411 med=28.149347 max=97.7833  p(90)=86.259098 p(95)=92.216633
+    op_summary_http_ms.............: avg=2.03s     min=117.42ms med=1.09s     max=31.04s   p(90)=1.57s     p(95)=1.78s    
+    op_summary_requests............: 926    15.431332/s
+
+    HTTP
+    http_req_duration..............: avg=2.37s     min=117.42ms med=1.1s      max=31.31s   p(90)=1.62s     p(95)=2.16s    
+      { expected_response:true }...: avg=2.03s     min=117.42ms med=1.09s     max=31.04s   p(90)=1.57s     p(95)=1.78s    
+    http_req_failed................: 1.17%  11 out of 937
+    http_reqs......................: 937    15.614641/s
+
+    EXECUTION
+    dropped_iterations.............: 770    12.831669/s
+    iteration_duration.............: avg=2.37s     min=118.97ms med=1.1s      max=31.31s   p(90)=1.62s     p(95)=2.16s    
+    iterations.....................: 937    15.614641/s
+    vus............................: 214    min=24        max=256
+    vus_max........................: 256    min=64        max=256
+
+    NETWORK
+    data_received..................: 990 kB 17 kB/s
+    data_sent......................: 261 kB 4.4 kB/s
+
+
+
+
+running (1m00.0s), 000/256 VUs, 937 complete and 214 interrupted iterations
+heavy ✓ [ 100% ] 214/256 VUs  30s  64.00 iters/s
+time="2026-12-03T17:51:43+03:00" level=error msg="thresholds on metrics 'http_req_duration, http_req_failed' have been crossed"
